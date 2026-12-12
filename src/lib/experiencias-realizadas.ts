@@ -64,6 +64,7 @@ export const EXPERIENCIAS_REALIZADAS: ExperienciaRealizada[] = [
   },
   {
     id: "programas-universitarios",
+    image: "/experiencias/universitarios.jpg",
     tipo: "coord",
     fecha: { es: "2017 a hoy", en: "2017 to date", it: "Dal 2017 a oggi" },
     titulo: { es: "Programas universitarios internacionales", en: "International university programs", it: "Programmi universitari internazionali" },
