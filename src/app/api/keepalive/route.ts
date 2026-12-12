@@ -1,9 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest } from "next/server";
 
+// Lo llama el cron de Vercel una vez por día (ver vercel.json) para que
+// Supabase registre actividad y no pause el proyecto del plan gratuito.
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!process.env.CRON_SECRET || authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return new Response("Unauthorized", { status: 401 });
   }
 
@@ -12,10 +14,10 @@ export async function GET(request: NextRequest) {
     process.env.SUPABASE_SERVICE_ROLE_KEY!
   );
 
-  const { error } = await supabase.from("_keepalive_ping").select("1").limit(1);
+  // Consulta real a una tabla existente para que cuente como uso de la base
+  const { error } = await supabase.from("configuracion").select("clave").limit(1);
 
-  // Ignoramos el error de tabla inexistente — solo nos importa despertar la DB
-  if (error && error.code !== "42P01") {
+  if (error) {
     return Response.json({ ok: false, error: error.message }, { status: 500 });
   }
 
