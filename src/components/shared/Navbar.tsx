@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
+import { Flag } from "./Flag";
 import { motion, AnimatePresence } from "framer-motion";
 import { JON_CONTACT } from "@/lib/constants";
 import { useTranslations, useLocale } from "next-intl";
@@ -7,9 +8,9 @@ import { useRouter, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 const LOCALES = [
-  { code: "en", flag: "🇺🇸", label: "EN" },
-  { code: "es", flag: "🇦🇷", label: "ES" },
-  { code: "it", flag: "🇮🇹", label: "IT" },
+  { code: "en", flag: "gb", label: "EN" },
+  { code: "es", flag: "es", label: "ES" },
+  { code: "it", flag: "it", label: "IT" },
 ] as const;
 
 const LanguageSwitcher = ({ mobile = false }: { mobile?: boolean }) => {
@@ -34,7 +35,7 @@ const LanguageSwitcher = ({ mobile = false }: { mobile?: boolean }) => {
                 : "bg-white/10 text-white/50 hover:text-white hover:bg-white/20"
             }`}
           >
-            <span>{flag}</span>
+            <Flag code={flag} size={16} />
             <span>{label}</span>
           </button>
         ))}
@@ -54,7 +55,7 @@ const LanguageSwitcher = ({ mobile = false }: { mobile?: boolean }) => {
               : "text-white/40 hover:text-white/70"
           }`}
         >
-          <span className="text-[13px] leading-none">{flag}</span>
+          <Flag code={flag} size={16} />
           <span>{label}</span>
         </button>
       ))}

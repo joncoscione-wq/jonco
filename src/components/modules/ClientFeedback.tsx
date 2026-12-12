@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { Flag } from "@/components/shared/Flag";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 
@@ -179,7 +180,7 @@ export const ClientFeedback = () => {
                     <p className="text-white text-[11px] uppercase tracking-widest font-black">{testimonial.name}</p>
                     {testimonial.country && COUNTRY_FLAGS[testimonial.country] && (
                       <span className="text-sm" title={`País: ${testimonial.country}`}>
-                        {COUNTRY_FLAGS[testimonial.country]}
+                        <Flag code={testimonial.country} size={18} />
                       </span>
                     )}
                   </div>
