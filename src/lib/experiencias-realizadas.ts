@@ -16,6 +16,7 @@ export type ExperienciaRealizada = {
 export const EXPERIENCIAS_REALIZADAS: ExperienciaRealizada[] = [
   {
     id: "mendoza-2026",
+    image: "/experiencias/mendoza.jpg",
     tipo: "own",
     fecha: { es: "Diciembre 2026", en: "December 2026", it: "Dicembre 2026" },
     titulo: { es: "Mendoza: vino y montaña", en: "Mendoza: wine and mountains", it: "Mendoza: vino e montagna" },
@@ -27,6 +28,7 @@ export const EXPERIENCIAS_REALIZADAS: ExperienciaRealizada[] = [
   },
   {
     id: "patagonia-2026",
+    image: "/experiencias/patagonia.jpg",
     tipo: "leader",
     fecha: { es: "Noviembre 2026 · 14 días", en: "November 2026 · 14 days", it: "Novembre 2026 · 14 giorni" },
     titulo: { es: "Aventuras en la Patagonia", en: "Adventures in Patagonia", it: "Avventure in Patagonia" },
@@ -38,6 +40,7 @@ export const EXPERIENCIAS_REALIZADAS: ExperienciaRealizada[] = [
   },
   {
     id: "sudamerica-2026",
+    image: "/experiencias/sudamerica.jpg",
     tipo: "leader",
     fecha: { es: "Octubre–Noviembre 2026 · 18 días", en: "October–November 2026 · 18 days", it: "Ottobre–Novembre 2026 · 18 giorni" },
     titulo: { es: "Brasil, Perú y Chile", en: "Brazil, Peru and Chile", it: "Brasile, Perù e Cile" },
@@ -49,6 +52,7 @@ export const EXPERIENCIAS_REALIZADAS: ExperienciaRealizada[] = [
   },
   {
     id: "argentina-brasil",
+    image: "/experiencias/argentina-brasil.jpg",
     tipo: "leader",
     fecha: { es: "2024–2025 · 10 días", en: "2024–2025 · 10 days", it: "2024–2025 · 10 giorni" },
     titulo: { es: "Argentina y Brasil", en: "Argentina and Brazil", it: "Argentina e Brasile" },
