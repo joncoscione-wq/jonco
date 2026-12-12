@@ -1,4 +1,6 @@
 "use client";
+import { WordsReveal } from "@/components/motion/WordsReveal";
+import { ScrollExpand } from "@/components/motion/ScrollExpand";
 import { useState, useEffect } from "react";
 import { ParallaxImg } from "@/components/motion/ParallaxImg";
 import { motion, AnimatePresence } from "framer-motion";
@@ -143,7 +145,7 @@ export const ExperienceGrid = () => {
             {t("exclusive_exp")}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter text-white leading-tight">
-            {t("section_title")}
+            <WordsReveal text={t("section_title")} />
           </h2>
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto font-light">
             {t("discover")}
@@ -152,7 +154,8 @@ export const ExperienceGrid = () => {
       </div>
 
       {/* GRID DE CARDS PRINCIPAL */}
-      <div className={data.length === 1 ? "max-w-md mx-auto grid grid-cols-1 gap-8 w-full" : "max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full"}>
+      <ScrollExpand from={0.82} className={data.length === 1 ? "max-w-md mx-auto w-full" : "max-w-6xl mx-auto w-full"}>
+      <div className={data.length === 1 ? "grid grid-cols-1 gap-8 w-full" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full"}>
         {data.map((tour) => (
           <motion.div
             key={tour.id}
@@ -187,6 +190,7 @@ export const ExperienceGrid = () => {
           </motion.div>
         ))}
       </div>
+      </ScrollExpand>
 
       <AnimatePresence>
         {selectedPack && (

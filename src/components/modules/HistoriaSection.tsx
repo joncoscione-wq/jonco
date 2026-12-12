@@ -1,4 +1,5 @@
 "use client";
+import { WordsReveal } from "@/components/motion/WordsReveal";
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
@@ -149,7 +150,7 @@ export const HistoriaSection = () => {
             {data.historia_cita && (
               <div className="space-y-4 text-center">
                 <h2 className="font-cormorant italic text-3xl sm:text-4xl md:text-5xl text-white leading-[1.1] drop-shadow-lg">
-                  {data.historia_cita}
+                  <WordsReveal text={data.historia_cita} />
                 </h2>
               </div>
             )}
@@ -217,7 +218,7 @@ export const HistoriaSection = () => {
               {data.historia_cita && (
                 <div className="space-y-4">
                   <h2 className="font-cormorant italic text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-white leading-[1.1] drop-shadow-lg">
-                    {data.historia_cita}
+                    <WordsReveal text={data.historia_cita} />
                   </h2>
                 </div>
               )}

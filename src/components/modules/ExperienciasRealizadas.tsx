@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { CurtainReveal } from "@/components/motion/Reveal";
+import { ScrollExpand } from "@/components/motion/ScrollExpand";
+import { WordsReveal } from "@/components/motion/WordsReveal";
 import { EXPERIENCIAS_REALIZADAS } from "@/lib/experiencias-realizadas";
 
 // Galería tipo "acordeón" (inspirada en "Our Trips" de White Desert):
@@ -28,13 +29,13 @@ export const ExperienciasRealizadas = () => {
           {t("label")}
         </span>
         <h2 className="font-cormorant text-4xl sm:text-5xl md:text-6xl text-white leading-tight uppercase tracking-wide">
-          {t("title")}
+          <WordsReveal text={t("title")} />
         </h2>
         <p className="text-zinc-400 text-lg max-w-2xl mx-auto font-light">{t("subtitle")}</p>
       </motion.div>
 
       {/* Escritorio: franjas horizontales */}
-      <CurtainReveal className="hidden md:block max-w-[1400px] mx-auto px-6">
+      <ScrollExpand className="hidden md:block max-w-[1400px] mx-auto px-6">
       <div className="flex h-[560px] lg:h-[620px] gap-2">
         {items.map((exp, i) => {
           const isActive = i === active;
@@ -87,7 +88,7 @@ export const ExperienciasRealizadas = () => {
           );
         })}
       </div>
-      </CurtainReveal>
+      </ScrollExpand>
 
       {/* Celular: franjas verticales */}
       <div className="md:hidden flex flex-col gap-2 px-4">

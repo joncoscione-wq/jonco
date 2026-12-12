@@ -1,4 +1,5 @@
 "use client";
+import { WordsReveal } from "@/components/motion/WordsReveal";
 
 import { useMemo, useState } from "react";
 import { JON_CONTACT, formatExpedicionPersonalizadaMessage } from "@/lib/constants";
@@ -84,7 +85,7 @@ export const CustomExperience = () => {
             </span>
 
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white leading-none italic">
-              {t("title")}
+              <WordsReveal text={t("title")} />
             </h2>
 
             <p className="text-zinc-400 text-sm sm:text-base lg:text-lg font-light leading-relaxed border-l border-white/5 pl-6">
