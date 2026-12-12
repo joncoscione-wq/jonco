@@ -178,11 +178,16 @@ export const ClientFeedback = () => {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <p className="text-white text-[11px] uppercase tracking-widest font-black">{testimonial.name}</p>
-                    {testimonial.country && COUNTRY_FLAGS[testimonial.country] && (
-                      <span className="text-sm" title={`País: ${testimonial.country}`}>
-                        <Flag code={testimonial.country} size={18} />
-                      </span>
-                    )}
+                    {testimonial.country &&
+                      testimonial.country
+                        .split(",")
+                        .map((c: string) => c.trim().toUpperCase())
+                        .filter((c: string) => /^[A-Z]{2}$/.test(c))
+                        .map((c: string) => (
+                          <span key={c} className="text-sm" title={c}>
+                            <Flag code={c} size={18} />
+                          </span>
+                        ))}
                   </div>
                   <p className="text-white/30 text-[10px] uppercase tracking-widest font-black">{testimonial.location}</p>
                 </div>
