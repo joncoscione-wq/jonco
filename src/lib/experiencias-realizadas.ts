@@ -75,6 +75,7 @@ export const EXPERIENCIAS_REALIZADAS: ExperienciaRealizada[] = [
   },
   {
     id: "tres-nortes-2017",
+    image: "/experiencias/tres-nortes.jpg",
     tipo: "own",
     fecha: { es: "Noviembre 2017", en: "November 2017", it: "Novembre 2017" },
     titulo: { es: "Tres Nortes", en: "Tres Nortes", it: "Tres Nortes" },
