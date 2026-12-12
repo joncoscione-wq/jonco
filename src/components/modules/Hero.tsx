@@ -1,5 +1,6 @@
 "use client";
-import { motion } from "framer-motion";
+import { smoothScrollTo } from "@/lib/scroll";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { JON_CONTACT } from "@/lib/constants";
 import { useState, useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -23,6 +24,14 @@ export const Hero = () => {
   const [textData, setTextData] = useState<HeroTextData>(DEFAULTS);
   const [textReady, setTextReady] = useState(false);
   const heroVideoUrlRef = useRef<string | null | undefined>(undefined);
+  // Parallax al scrollear: el fondo baja más lento y hace zoom, el texto sube y se desvanece.
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   useEffect(() => {
     const fetchHeroVideo = async () => {
@@ -70,12 +79,13 @@ export const Hero = () => {
   const scrollToSection = (sectionId: string) => {
     const section = document.getElementById(sectionId);
     if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
+      smoothScrollTo(section, -90);
     }
   };
 
   return (
     <section 
+        ref={sectionRef}
         className="relative h-[100vh] w-full overflow-hidden flex items-center justify-center bg-zinc-900" 
         style={{ 
           height: 'calc(100vh - var(--jonco-navbar-h, 80px))',
@@ -83,7 +93,10 @@ export const Hero = () => {
         }}
       >
       {/* Background Layer */}
-      <div className="absolute inset-0 z-0">
+      <motion.div
+        className="absolute inset-0 z-0 will-change-transform"
+        style={reduceMotion ? undefined : { y: bgY, scale: bgScale }}
+      >
         {heroVideoUrl === undefined ? null : heroVideoUrl ? (
           <video
             key={heroVideoUrl}
@@ -104,10 +117,13 @@ export const Hero = () => {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60" />
-      </div>
+      </motion.div>
 
       {/* Contenido principal centrado */}
-      <div className="relative z-10 px-6 sm:px-10 md:px-16 lg:px-24 text-center max-w-5xl mx-auto">
+      <motion.div
+        className="relative z-10 px-6 sm:px-10 md:px-16 lg:px-24 text-center max-w-5xl mx-auto"
+        style={reduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}
+      >
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: textReady ? 1 : 0, y: textReady ? 0 : 30 }}
@@ -178,7 +194,7 @@ export const Hero = () => {
             </button>
           </motion.div>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 };

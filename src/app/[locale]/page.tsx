@@ -4,6 +4,7 @@ import { HistoriaSection } from "@/components/modules/HistoriaSection";
 import { ExperienceGrid } from "@/components/modules/ExperienceGrid";
 import { ClientFeedback } from "@/components/modules/ClientFeedback";
 import { CustomExperience } from "@/components/modules/CustomExperience";
+import { Reveal } from "@/components/motion/Reveal";
 import { ExperienciasRealizadas } from "@/components/modules/ExperienciasRealizadas";
 
 const jsonLd = {
@@ -36,9 +37,13 @@ export default function Home() {
           <ExperienceGrid />
           <ExperienciasRealizadas />
           <section id="feedback" className="scroll-mt-32">
-            <ClientFeedback />
+            <Reveal>
+              <ClientFeedback />
+            </Reveal>
           </section>
-          <CustomExperience />
+          <Reveal>
+            <CustomExperience />
+          </Reveal>
         </section>
       </main>
     </div>

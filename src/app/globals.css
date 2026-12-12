@@ -83,8 +83,21 @@ body {
 }
 
 /* Utilidades para scroll suave */
-html {
+html:not(.lenis) {
   scroll-behavior: smooth;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html {
   scroll-padding-top: var(--jonco-navbar-h);
 }
 

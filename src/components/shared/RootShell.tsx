@@ -2,6 +2,8 @@
 import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/shared/Navbar";
 import { Footer } from "@/components/shared/Footer";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 
 export const RootShell = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
@@ -9,6 +11,8 @@ export const RootShell = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <>
+      {!isAdmin && <SmoothScroll />}
+      {!isAdmin && <ScrollProgress />}
       {!isAdmin && <Navbar />}
       <main
         className="flex-grow"

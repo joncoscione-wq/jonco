@@ -1,4 +1,5 @@
 "use client";
+import { smoothScrollTo } from "@/lib/scroll";
 import { motion } from "framer-motion";
 import { JON_CONTACT } from "@/lib/constants";
 import { useLocale, useTranslations } from "next-intl";
@@ -50,12 +51,12 @@ export const Footer = () => {
   const scrollToSection = (sectionId: string) => {
     const section = document.getElementById(sectionId);
     if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
+      smoothScrollTo(section, -90);
     }
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    smoothScrollTo(0);
   };
 
   return (

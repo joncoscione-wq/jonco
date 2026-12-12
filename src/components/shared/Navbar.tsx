@@ -1,4 +1,5 @@
 "use client";
+import { smoothScrollTo } from "@/lib/scroll";
 import { useRef, useState, useEffect } from "react";
 import { Flag } from "./Flag";
 import { motion, AnimatePresence } from "framer-motion";
@@ -133,14 +134,14 @@ export const Navbar = () => {
     if (section) {
       const offset = getNavbarOffset();
       const y = section.getBoundingClientRect().top + window.scrollY - offset - 20;
-      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      smoothScrollTo(Math.max(0, y));
     }
     setMobileMenuOpen(false);
   };
 
   const scrollToTop = () => {
     window.dispatchEvent(new Event("jonco:closeExperienceModal"));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    smoothScrollTo(0);
     setMobileMenuOpen(false);
   };
 

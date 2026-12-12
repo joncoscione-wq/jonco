@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { ParallaxImg } from "@/components/motion/ParallaxImg";
 import { motion, AnimatePresence } from "framer-motion";
 import { JON_CONTACT } from "@/lib/constants";
 import { SignupForm } from "./SignupForm";
@@ -161,11 +162,9 @@ export const ExperienceGrid = () => {
             className="group relative aspect-[4/5] rounded-[2rem] overflow-hidden bg-zinc-900 border border-white/5 cursor-pointer"
             onClick={() => setSelectedPack(tour)}
           >
-            <img
-              src={tour.image}
-              className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-1000"
-              alt={tour.title}
-            />
+            <div className="absolute inset-0 opacity-80 group-hover:scale-105 transition-transform duration-1000">
+              <ParallaxImg src={tour.image} alt={tour.title} strength={10} />
+            </div>
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
 
             <div className="absolute top-6 right-6">

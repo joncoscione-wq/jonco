@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
+import { CurtainReveal } from "@/components/motion/Reveal";
 import { EXPERIENCIAS_REALIZADAS } from "@/lib/experiencias-realizadas";
 
 // Galería tipo "acordeón" (inspirada en "Our Trips" de White Desert):
@@ -33,7 +34,8 @@ export const ExperienciasRealizadas = () => {
       </motion.div>
 
       {/* Escritorio: franjas horizontales */}
-      <div className="hidden md:flex max-w-[1400px] mx-auto px-6 h-[560px] lg:h-[620px] gap-2">
+      <CurtainReveal className="hidden md:block max-w-[1400px] mx-auto px-6">
+      <div className="flex h-[560px] lg:h-[620px] gap-2">
         {items.map((exp, i) => {
           const isActive = i === active;
           return (
@@ -85,6 +87,7 @@ export const ExperienciasRealizadas = () => {
           );
         })}
       </div>
+      </CurtainReveal>
 
       {/* Celular: franjas verticales */}
       <div className="md:hidden flex flex-col gap-2 px-4">
