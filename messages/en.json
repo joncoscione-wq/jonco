@@ -5,7 +5,7 @@
     "expeditions": "Expeditions",
     "clients": "Clients",
     "contact": "Direct Contact",
-    "whatsapp_message": "Hi Jon! I'd like to inquire about an expedition."
+    "whatsapp_message": "Hi Jonco! I'd like to ask about an experience."
   },
   "hero": {
     "expeditions_btn": "Expeditions",
@@ -18,31 +18,32 @@
   "experience": {
     "loading": "Loading expeditions...",
     "coming_soon_title": "Coming Soon",
-    "coming_soon_text": "Preparing unique experiences in the Delta. Very soon you'll be able to discover exclusive expeditions.",
+    "coming_soon_text": "I'm designing the next experience. Message me and I'll let you know when sign-ups open.",
     "consult_news": "Inquire About Updates",
-    "exclusive_exp": "Exclusive Experiences",
-    "private_nav": "Private Navigation",
-    "nature": "Connection with Nature",
-    "discover": "Discover the Delta from a unique and sophisticated perspective.",
+    "exclusive_exp": "Next expedition",
+    "private_nav": "Small groups",
+    "nature": "Led in person",
+    "discover": "Signature experiences designed and led by me, in small groups.",
     "see_details": "View Details",
     "close": "Close",
-    "from": "From",
-    "per_pax": "/ pax",
-    "book": "Book Expedition",
+    "from": "Price",
+    "per_pax": "",
+    "book": "Sign me up",
     "back_gallery": "[ Back to Gallery ]",
-    "consult": "Inquire",
-    "whatsapp_coming": "Hi! I'm interested in learning about upcoming expeditions."
+    "consult": "TBC",
+    "whatsapp_coming": "Hi Jonco! I'd like to hear about your next expeditions.",
+    "section_title": "Expeditions"
   },
   "feedback": {
-    "label": "— Verified Trust",
-    "title": "Client Feedback"
+    "label": "— What they say",
+    "title": "Testimonials"
   },
   "custom": {
-    "label": "— Design Your Expedition With Me",
-    "title": "Design Your Experience With Me",
-    "description": "Tell me your idea and I'll craft a custom route. Minimal, direct, no hassle.",
+    "label": "— Tailor-made",
+    "title": "Design your trip with me",
+    "description": "Private groups, friends, families or companies. Tell me your idea and I'll put together a tailor-made proposal.",
     "destination_label": "Desired Destination",
-    "destination_placeholder": "Delta, Tigre, Uruguay, etc.",
+    "destination_placeholder": "Delta, Mendoza, Patagonia, Rio...",
     "dates_label": "Estimated Dates",
     "dates_placeholder": "e.g. March 15–18",
     "passengers_label": "Passengers",
@@ -60,18 +61,44 @@
     "error_message": "Fill in message"
   },
   "footer": {
-    "tagline": "Curator of exclusive expeditions in the Paraná Delta. Untamed nature and absolute comfort.",
+    "tagline": "Experiential Travel Curator. I design and lead group experiences across South America.",
     "navigation": "Navigation",
     "home": "Home",
     "history": "Story",
     "expeditions": "Expeditions",
     "contact_title": "Direct Contact",
     "whatsapp": "Direct WhatsApp",
-    "copyright": "© {year} Jonco Experience - Curated Expeditions",
-    "operating": "Operating in the Paraná Delta since 2024",
+    "copyright": "© {year} Jonco · Experiential Travel Curator",
+    "operating": "Leading groups in South America since 2017",
     "instagram": "Instagram",
     "developed_by": "Site developed by",
-    "whatsapp_message": "Hi Jon! I'd like to inquire about an expedition.",
-    "whatsapp_info": "Hi Jon! I'd like some information."
+    "whatsapp_message": "Hi Jonco! I'd like to ask about an experience.",
+    "whatsapp_info": "Hi Jonco! I'd like some information."
+  },
+  "signup": {
+    "title": "Sign up",
+    "subtitle": "Leave your details and I'll reach out on WhatsApp with dates, price and how to save your spot with a small deposit.",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "WhatsApp",
+    "people": "Number of people",
+    "date": "Preferred date",
+    "date_placeholder": "E.g. a Saturday in January",
+    "message": "Comments",
+    "message_placeholder": "Allergies, questions, how you heard about it...",
+    "submit": "Send and continue on WhatsApp",
+    "sending": "Sending...",
+    "required": "Please fill in name, email, WhatsApp and number of people.",
+    "error": "Couldn't send. Try again or message me directly on WhatsApp.",
+    "cancel": "Back"
+  },
+  "done": {
+    "label": "— Track record",
+    "title": "Past experiences",
+    "subtitle": "Some of the trips I've led and coordinated.",
+    "own": "Own departure",
+    "leader": "As tour leader",
+    "coord": "Coordination",
+    "photos_soon": "Photos coming soon"
   }
 }

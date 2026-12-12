@@ -99,7 +99,7 @@ export const Hero = () => {
         ) : (
           <img
             src={POSTER}
-            alt="Paisaje natural del Delta del Paraná — Jonco Expediciones"
+            alt="Jonco — Experiential Travel Curator"
             className="h-full w-full object-cover brightness-[0.75]"
           />
         )}

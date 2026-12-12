@@ -4,13 +4,15 @@ import { ContactoManager } from "@/components/admin/ContactoManager";
 import { ConfiguracionManager } from "@/components/admin/ConfiguracionManager";
 import { TestimoniosManager } from "@/components/admin/TestimoniosManager";
 import { NuestraHistoriaManager } from "@/components/admin/NuestraHistoriaManager";
+import { InscripcionesManager } from "@/components/admin/InscripcionesManager";
 import { useState } from "react";
 
 type Language = "es" | "en" | "it";
 
-type Tab = "expediciones" | "feedback" | "contacto" | "nuestra-historia" | "configuracion";
+type Tab = "inscripciones" | "expediciones" | "feedback" | "contacto" | "nuestra-historia" | "configuracion";
 
 const TAB_LABELS: Record<Tab, string> = {
+  inscripciones: "Inscripciones",
   expediciones: "Expediciones",
   feedback: "Feedback",
   contacto: "Contacto",
@@ -25,7 +27,7 @@ const LANGUAGE_LABELS: Record<Language, string> = {
 };
 
 export default function AdminPage() {
-  const [activeTab, setActiveTab] = useState<Tab>("expediciones");
+  const [activeTab, setActiveTab] = useState<Tab>("inscripciones");
   const [currentLanguage, setCurrentLanguage] = useState<Language>("es");
 
   return (
@@ -58,7 +60,7 @@ export default function AdminPage() {
       </header>
 
       <div className="border-b border-white/5 px-6 flex gap-6 overflow-x-auto">
-        {(["expediciones", "feedback", "contacto", "nuestra-historia", "configuracion"] as Tab[]).map((tab) => (
+        {(["inscripciones", "expediciones", "feedback", "contacto", "nuestra-historia", "configuracion"] as Tab[]).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -70,6 +72,7 @@ export default function AdminPage() {
       </div>
 
       <main className="flex-1 p-6">
+        {activeTab === "inscripciones" && <InscripcionesManager />}
         {activeTab === "expediciones" && <ExpedicionesManager />}
         {activeTab === "feedback" && <TestimoniosManager />}
         {activeTab === "contacto" && <ContactoManager />}

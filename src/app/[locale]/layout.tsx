@@ -7,21 +7,23 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 
+const TITLE = "Jonco | Experiential Travel Curator — Experiencias grupales en Sudamérica";
+const DESC =
+  "Jonco, tour leader con base en Buenos Aires: diseño y lidero experiencias grupales en Argentina y Sudamérica. Próxima expedición: Delta Adentro, day tour en el Delta de Tigre.";
+
 export const metadata: Metadata = {
-  title: "Jonco | Expediciones en Argentina — Pesca, Kayak y Naturaleza",
-  description:
-    "Expediciones personalizadas en Argentina: pesca con mosca, kayak, avistamiento de fauna y naturaleza en el Delta del Paraná. Viví la aventura con Jon.",
+  title: TITLE,
+  description: DESC,
   keywords: [
-    "expediciones argentina",
-    "pesca con mosca argentina",
-    "kayak delta paraná",
-    "turismo naturaleza argentina",
-    "aventura delta",
-    "jonco expediciones",
-    "pesca parana",
-    "ecoturismo argentina",
+    "tour leader buenos aires",
+    "experiential travel curator",
+    "viajes grupales sudamérica",
+    "day tour delta tigre",
+    "kayak delta tigre",
+    "monte blanco rama negra",
+    "jonco",
   ],
-  authors: [{ name: "Jonco Expediciones" }],
+  authors: [{ name: "Jonathan Coscione Seid (Jonco)" }],
   robots: { index: true, follow: true },
   alternates: {
     canonical: "https://jonco.pro",
@@ -29,25 +31,23 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://jonco.pro",
-    title: "Jonco | Expediciones en Argentina — Pesca, Kayak y Naturaleza",
-    description:
-      "Expediciones personalizadas en Argentina: pesca con mosca, kayak, avistamiento de fauna y naturaleza en el Delta del Paraná.",
+    title: TITLE,
+    description: DESC,
     locale: "es_AR",
-    siteName: "Jonco Expediciones",
+    siteName: "Jonco",
     images: [
       {
         url: "https://jonco.pro/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Jonco Expediciones — Pesca, Kayak y Naturaleza en Argentina",
+        alt: "Jonco — Experiential Travel Curator",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jonco | Expediciones en Argentina — Pesca, Kayak y Naturaleza",
-    description:
-      "Expediciones personalizadas en Argentina: pesca con mosca, kayak y naturaleza en el Delta del Paraná.",
+    title: TITLE,
+    description: DESC,
     images: ["https://jonco.pro/og-image.jpg"],
   },
   icons: {

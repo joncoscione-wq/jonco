@@ -4,13 +4,15 @@ import { HistoriaSection } from "@/components/modules/HistoriaSection";
 import { ExperienceGrid } from "@/components/modules/ExperienceGrid";
 import { ClientFeedback } from "@/components/modules/ClientFeedback";
 import { CustomExperience } from "@/components/modules/CustomExperience";
+import { ExperienciasRealizadas } from "@/components/modules/ExperienciasRealizadas";
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "TouristInformationCenter",
-  name: "Jonco Expediciones",
+  "@type": "Person",
+  name: "Jonathan Coscione Seid (Jonco)",
+  jobTitle: "Experiential Travel Curator & Tour Leader",
   description:
-    "Expediciones personalizadas en Argentina: pesca con mosca, kayak, avistamiento de fauna y naturaleza en el Delta del Paraná.",
+    "Tour leader y curador de experiencias de viaje grupales en Sudamérica, con base en Buenos Aires.",
   url: "https://jonco.pro",
   address: {
     "@type": "PostalAddress",
@@ -32,6 +34,7 @@ export default function Home() {
         {/* SECCIÓN EXPERIENCIAS */}
         <section id="experiencias" className="relative z-10 bg-zinc-900 scroll-mt-32">
           <ExperienceGrid />
+          <ExperienciasRealizadas />
           <section id="feedback" className="scroll-mt-32">
             <ClientFeedback />
           </section>

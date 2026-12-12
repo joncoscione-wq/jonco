@@ -14,6 +14,8 @@ function requiresAdmin(req: NextRequest): boolean {
   if (pathname.startsWith('/joncoadm')) return true;
   if (!pathname.startsWith('/api')) return false;
   if (pathname.startsWith('/api/keepalive')) return false;
+  // Inscripciones: el público puede enviar (POST); ver y editar es solo admin
+  if (pathname.startsWith('/api/inscripciones')) return req.method !== 'POST';
   if (pathname.startsWith('/api/upload') || pathname.startsWith('/api/migrate-')) return true;
   return req.method !== 'GET' && req.method !== 'HEAD';
 }

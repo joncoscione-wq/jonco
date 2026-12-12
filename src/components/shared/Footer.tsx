@@ -32,7 +32,7 @@ export const Footer = () => {
         const getConfig = (clave: string) => configData.find((c: any) => c.clave === clave)?.valor || "";
         
         setFooterConfig({
-          tagline: getConfig("footer_tagline") || "Experiencias únicas en el Delta del Paraná",
+          tagline: getConfig("footer_tagline") || "Experiential Travel Curator",
           instagram: contactoData.instagram || JON_CONTACT.instagram,
           email: contactoData.email || JON_CONTACT.email,
           phone: contactoData.telefono || JON_CONTACT.phone,
@@ -68,7 +68,7 @@ export const Footer = () => {
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-10 left-10 text-gold font-mono text-[8px] tracking-[0.8em] uppercase rotate-90 hidden lg:block">
-          Delta del Paraná // {footerConfig.coordinates}
+          Buenos Aires // {footerConfig.coordinates}
         </div>
       </div>
 

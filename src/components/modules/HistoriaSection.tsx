@@ -95,7 +95,7 @@ export const HistoriaSection = () => {
       >
       {/* Coordenadas en el fondo */}
       <div className="absolute top-10 left-10 text-white/[0.03] font-mono text-[8px] sm:text-[10px] tracking-[0.8em] uppercase vertical-text hidden md:block">
-        Exploración Continua // Delta Argentino
+        Exploración Continua // Sudamérica
       </div>
 
       <div className="max-w-6xl mx-auto">

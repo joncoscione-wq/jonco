@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { JON_CONTACT, formatReservaMessage } from "@/lib/constants";
+import { JON_CONTACT } from "@/lib/constants";
+import { SignupForm } from "./SignupForm";
 import { useTranslations } from "next-intl";
 
 type Experiencia = {
@@ -17,6 +18,7 @@ type Experiencia = {
 export const ExperienceGrid = () => {
   const t = useTranslations("experience");
   const [selectedPack, setSelectedPack] = useState<Experiencia | null>(null);
+  const [signupOpen, setSignupOpen] = useState(false);
   const [activeImg, setActiveImg] = useState<string | null>(null);
   const [data, setData] = useState<Experiencia[]>([]);
   const [loading, setLoading] = useState(true);
@@ -64,6 +66,7 @@ export const ExperienceGrid = () => {
   }, []);
 
   useEffect(() => {
+    setSignupOpen(false);
     if (selectedPack) {
       document.body.style.overflow = "hidden";
       setActiveImg(selectedPack.image);
@@ -138,7 +141,7 @@ export const ExperienceGrid = () => {
             {t("exclusive_exp")}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter text-white leading-tight">
-            Expediciones
+            {t("section_title")}
           </h2>
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto font-light">
             {t("discover")}
@@ -261,11 +264,10 @@ export const ExperienceGrid = () => {
                       {selectedPack.category}
                     </span>
                     <span className="text-white text-xl font-light tracking-tighter">
-                      {t("from")}{" "}
+                      {t("from")}:{" "}
                       <span className="font-black text-gold">
                         {formatPrice(selectedPack.price) ? `$ ${formatPrice(selectedPack.price)}` : t("consult")}
-                      </span>{" "}
-                      {t("per_pax")}
+                      </span>
                     </span>
                   </div>
 
@@ -273,26 +275,22 @@ export const ExperienceGrid = () => {
                     {selectedPack.title}
                   </h2>
 
-                  <p className="text-zinc-500 text-lg font-light leading-relaxed mb-10 italic border-l border-gold/30 pl-6">
-                    {selectedPack.description}{" "}
-                    {formatPrice(selectedPack.price) ? (
-                      <span className="text-white/70">($ {formatPrice(selectedPack.price)})</span>
-                    ) : null}
+                  {signupOpen ? (
+                    <SignupForm expedicion={selectedPack.title} onCancel={() => setSignupOpen(false)} />
+                  ) : (
+                  <>
+                  <p className="text-zinc-400 text-base font-light leading-relaxed mb-10 border-l border-gold/30 pl-6 whitespace-pre-line">
+                    {selectedPack.description}
                   </p>
 
                   {/* BOTONES DE ACCIÓN */}
                   <div className="flex flex-col gap-4">
-                    <a
-                      href={JON_CONTACT.getWhatsAppLink(formatReservaMessage({
-                        title: selectedPack.title,
-                        category: selectedPack.category,
-                        price: selectedPack.price,
-                      }))}
-                      target="_blank"
+                    <button
+                      onClick={() => setSignupOpen(true)}
                       className="w-full bg-white text-black text-center py-5 rounded-full font-black uppercase tracking-[0.2em] text-[10px] hover:bg-gold transition-all active:scale-95"
                     >
                       {t("book")}
-                    </a>
+                    </button>
 
                     <button
                       onClick={() => setSelectedPack(null)}
@@ -301,6 +299,8 @@ export const ExperienceGrid = () => {
                       {t("back_gallery")}
                     </button>
                   </div>
+                  </>
+                  )}
                 </div>
               </div>
             </motion.div>

@@ -64,32 +64,8 @@ const COUNTRY_FLAGS: Record<string, string> = {
   "GH": "🇬🇭",
 };
 
-const FALLBACK: Testimonial[] = [
-  {
-    name: "Sofía R.",
-    location: "CABA",
-    experience: "Delta Premium",
-    date: "Diciembre 2024",
-    country: "AR",
-    text: "Una experiencia impecable. Todo fue elegante, puntual y con una atención al detalle que no se ve seguido. Volvimos con otra mirada del Delta.",
-  },
-  {
-    name: "Martín L.",
-    location: "Tigre",
-    experience: "Atardecer en Kayak",
-    date: "Noviembre 2024",
-    country: "AR",
-    text: "Silencio, agua, cielo naranja. La organización fue simple y perfecta. Se nota cuando alguien conoce el río de verdad.",
-  },
-  {
-    name: "Valentina M.",
-    location: "San Isidro",
-    experience: "Salida Privada",
-    date: "Octubre 2024",
-    country: "AR",
-    text: "Lo que más valoro: seguridad, discreción y buen gusto. Fue una salida íntima, sin ruido, con momentos que no se compran.",
-  },
-];
+// Sin testimonios inventados: la sección solo se muestra con reseñas reales cargadas desde el panel.
+const FALLBACK: Testimonial[] = [];
 
 const AUTOPLAY_DELAY = 5000;
 
@@ -120,7 +96,7 @@ export const ClientFeedback = () => {
   const prev = () => goTo((current - 1 + testimonials.length) % testimonials.length, -1);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || testimonials.length < 2) return;
     const timer = setTimeout(next, AUTOPLAY_DELAY);
     return () => clearTimeout(timer);
   }, [current, paused]);
@@ -158,6 +134,8 @@ export const ClientFeedback = () => {
   };
 
   const testimonial = testimonials[current] ?? testimonials[0];
+
+  if (!testimonial) return null;
 
   return (
     <section className="relative z-10 bg-zinc-900 py-20 sm:py-24 px-6">
