@@ -182,7 +182,7 @@ export const ClientFeedback = () => {
                       testimonial.country
                         .split(",")
                         .map((c: string) => c.trim().toUpperCase())
-                        .filter((c: string) => /^[A-Z]{2}$/.test(c))
+                        .filter((c: string) => /^[A-Z]{2}(-[A-Z]{3})?$/.test(c))
                         .map((c: string) => (
                           <span key={c} className="text-sm" title={c}>
                             <Flag code={c} size={18} />
