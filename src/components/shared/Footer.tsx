@@ -1,11 +1,12 @@
 "use client";
 import { motion } from "framer-motion";
 import { JON_CONTACT } from "@/lib/constants";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 
 export const Footer = () => {
   const t = useTranslations("footer");
+  const currentLocale = useLocale();
   const [footerConfig, setFooterConfig] = useState({
     tagline: "",
     instagram: "",
@@ -19,8 +20,7 @@ export const Footer = () => {
     const loadFooterConfig = async () => {
       try {
         // Get current locale from URL or default to 'es'
-        const locale = window.location.pathname.startsWith('/en') ? 'en' : 
-                      window.location.pathname.startsWith('/it') ? 'it' : 'es';
+        const locale = currentLocale;
         
         // Load contact data from contacto table
         const contactoRes = await fetch("/api/contacto");
@@ -45,7 +45,7 @@ export const Footer = () => {
     };
     
     loadFooterConfig();
-  }, []);
+  }, [currentLocale]);
 
   const scrollToSection = (sectionId: string) => {
     const section = document.getElementById(sectionId);

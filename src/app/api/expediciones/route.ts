@@ -6,7 +6,11 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
 
-export async function GET() {
+const I18N_FIELDS = ['title_en', 'title_it', 'category_en', 'category_it', 'description_en', 'description_it'];
+const pickI18n = (body: any) =>
+  Object.fromEntries(I18N_FIELDS.filter((k) => k in body).map((k) => [k, body[k] ?? null]));
+
+export async function GET(req: NextRequest) {
   try {
     const { data, error } = await supabase
       .from('expediciones')
@@ -15,6 +19,18 @@ export async function GET() {
       .order('id', { ascending: true });
     
     if (error) throw error;
+
+    // Con ?locale=en|it devuelve los textos traducidos (si están cargados); si no, el español
+    const locale = new URL(req.url).searchParams.get('locale');
+    if (locale === 'en' || locale === 'it') {
+      const pick = (row: any, field: string) => (row[`${field}_${locale}`] || '').trim() || row[field];
+      return NextResponse.json((data || []).map((row: any) => ({
+        ...row,
+        title: pick(row, 'title'),
+        category: pick(row, 'category'),
+        description: pick(row, 'description'),
+      })));
+    }
     return NextResponse.json(data);
   } catch (err) {
     return NextResponse.json({ error: "Error fetching expediciones" }, { status: 500 });
@@ -25,6 +41,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { title, category, description, price, image, gallery } = body;
+    const i18n = pickI18n(body);
     
     const { data, error } = await supabase
       .from('expediciones')
@@ -34,7 +51,8 @@ export async function POST(req: NextRequest) {
         description,
         price: price ?? null,
         image,
-        gallery: gallery ?? ""
+        gallery: gallery ?? "",
+        ...i18n
       })
       .select()
       .single();
@@ -50,6 +68,7 @@ export async function PUT(req: NextRequest) {
   try {
     const body = await req.json();
     const { id, title, category, description, price, image, gallery, activo } = body;
+    const i18n = pickI18n(body);
     
     const { data, error } = await supabase
       .from('expediciones')
@@ -60,7 +79,8 @@ export async function PUT(req: NextRequest) {
         price: price ?? null,
         image,
         gallery: gallery ?? "",
-        activo: activo ?? 1
+        activo: activo ?? 1,
+        ...i18n
       })
       .eq('id', id)
       .select()

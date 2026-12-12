@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { JON_CONTACT } from "@/lib/constants";
 import { useState, useEffect, useRef } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const POSTER = "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070";
 
@@ -17,6 +17,7 @@ type HeroTextData = typeof DEFAULTS;
 
 export const Hero = () => {
   const t = useTranslations("hero");
+  const currentLocale = useLocale();
   const [heroVideoUrl, setHeroVideoUrl] = useState<string | null | undefined>(undefined);
   const [videoReady, setVideoReady] = useState(false);
   const [textData, setTextData] = useState<HeroTextData>(DEFAULTS);
@@ -27,8 +28,7 @@ export const Hero = () => {
     const fetchHeroVideo = async () => {
       try {
         // Get current locale from URL or default to 'es'
-        const locale = window.location.pathname.startsWith('/en') ? 'en' : 
-                      window.location.pathname.startsWith('/it') ? 'it' : 'es';
+        const locale = currentLocale;
         
         const res = await fetch(`/api/configuracion?locale=${locale}`, { cache: "no-store" });
         if (res.ok) {
@@ -65,7 +65,7 @@ export const Hero = () => {
     };
     document.addEventListener("visibilitychange", handleVisibility);
     return () => document.removeEventListener("visibilitychange", handleVisibility);
-  }, []);
+  }, [currentLocale]);
 
   const scrollToSection = (sectionId: string) => {
     const section = document.getElementById(sectionId);

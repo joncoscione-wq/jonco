@@ -11,6 +11,12 @@ type Experiencia = {
   image: string;
   gallery: string;
   activo: number;
+  title_en?: string | null;
+  title_it?: string | null;
+  category_en?: string | null;
+  category_it?: string | null;
+  description_en?: string | null;
+  description_it?: string | null;
 };
 
 const emptyForm = (): Omit<Experiencia, "id" | "activo"> => ({
@@ -301,6 +307,30 @@ export const ExpedicionesManager = () => {
                 className="w-full bg-zinc-800 border border-white/10 focus:border-gold outline-none rounded-lg px-4 py-2.5 text-white text-sm placeholder:text-white/20 transition-colors resize-none"
               />
             </div>
+
+            {([["en", "English"], ["it", "Italiano"]] as const).map(([lang, name]) => (
+              <details key={lang} className="border border-white/10 rounded-xl p-4">
+                <summary className="text-[10px] uppercase tracking-widest font-black text-gold cursor-pointer">Traducción {name}</summary>
+                <div className="space-y-3 mt-4">
+                  {(["title", "category"] as const).map((f) => (
+                    <input
+                      key={f}
+                      value={(editing as any)[`${f}_${lang}`] ?? ""}
+                      onChange={(e) => setEditing((ed) => ed ? { ...ed, [`${f}_${lang}`]: e.target.value } : ed)}
+                      placeholder={f === "title" ? `Título (${name})` : `Categoría (${name})`}
+                      className="w-full bg-zinc-800 border border-white/10 focus:border-gold outline-none rounded-lg px-4 py-2.5 text-white text-sm placeholder:text-white/20"
+                    />
+                  ))}
+                  <textarea
+                    value={(editing as any)[`description_${lang}`] ?? ""}
+                    onChange={(e) => setEditing((ed) => ed ? { ...ed, [`description_${lang}`]: e.target.value } : ed)}
+                    placeholder={`Descripción (${name})`}
+                    rows={4}
+                    className="w-full bg-zinc-800 border border-white/10 focus:border-gold outline-none rounded-lg px-4 py-2.5 text-white text-sm placeholder:text-white/20 resize-none"
+                  />
+                </div>
+              </details>
+            ))}
 
             <div>
               <label className="text-[10px] uppercase tracking-widest font-black text-white/40 block mb-1">Imagen Principal</label>

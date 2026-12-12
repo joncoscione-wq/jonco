@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const DEFAULTS = {
   historia_imagen: "",
@@ -15,6 +15,7 @@ type HistoriaData = typeof DEFAULTS;
 
 export const HistoriaSection = () => {
   const t = useTranslations("historia");
+  const currentLocale = useLocale();
   const [data, setData] = useState<HistoriaData>(DEFAULTS);
   const [imgInView, setImgInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -25,8 +26,7 @@ export const HistoriaSection = () => {
     const fetchData = async () => {
       try {
         // Get current locale from URL or default to 'es'
-        const locale = window.location.pathname.startsWith('/en') ? 'en' : 
-                      window.location.pathname.startsWith('/it') ? 'it' : 'es';
+        const locale = currentLocale;
         
         const res = await fetch(`/api/configuracion?locale=${locale}`, { cache: "no-store" });
         if (!res.ok) return;
@@ -59,7 +59,7 @@ export const HistoriaSection = () => {
     };
     document.addEventListener("visibilitychange", handleVisibility);
     return () => document.removeEventListener("visibilitychange", handleVisibility);
-  }, []);
+  }, [currentLocale]);
 
   useEffect(() => {
     const mobileEl = mobileImgRef.current;

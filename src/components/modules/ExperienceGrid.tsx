@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { JON_CONTACT } from "@/lib/constants";
 import { SignupForm } from "./SignupForm";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 type Experiencia = {
   id: string;
@@ -17,6 +17,7 @@ type Experiencia = {
 
 export const ExperienceGrid = () => {
   const t = useTranslations("experience");
+  const locale = useLocale();
   const [selectedPack, setSelectedPack] = useState<Experiencia | null>(null);
   const [signupOpen, setSignupOpen] = useState(false);
   const [activeImg, setActiveImg] = useState<string | null>(null);
@@ -26,7 +27,7 @@ export const ExperienceGrid = () => {
 
   useEffect(() => {
     setMounted(true);
-    fetch("/api/expediciones")
+    fetch(`/api/expediciones?locale=${locale}`)
       .then((r) => r.json())
       .then((rows) => {
         if (!Array.isArray(rows)) {
@@ -52,7 +53,7 @@ export const ExperienceGrid = () => {
         setData([]);
         setLoading(false);
       });
-  }, []);
+  }, [locale]);
 
   const formatPrice = (value: unknown) => {
     if (typeof value !== "number" || !Number.isFinite(value) || value === -1) return null;
