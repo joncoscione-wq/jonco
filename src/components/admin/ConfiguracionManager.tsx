@@ -243,7 +243,7 @@ export const ConfiguracionManager = ({ currentLanguage }: ConfiguracionManagerPr
                 value={footerLocation}
                 onChange={e => setFooterLocation(e.target.value)}
                 className="w-full bg-zinc-800 border border-white/10 rounded-lg px-4 py-3 text-white text-sm font-light focus:outline-none focus:border-white/30"
-                placeholder="Tigre, Buenos Aires, Argentina"
+                placeholder="Buenos Aires, Argentina"
               />
             </div>
             <div>

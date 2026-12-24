@@ -52,7 +52,7 @@ export const ContactoManager = () => {
       <div className="bg-zinc-900/40 border border-white/5 rounded-2xl p-8 space-y-6">
         {[
           { label: "Teléfono / WhatsApp", key: "telefono", placeholder: "+5491140765354" },
-          { label: "Email", key: "email", placeholder: "expediciones@jonco.com.ar" },
+          { label: "Email", key: "email", placeholder: "joncoscione@gmail.com" },
           { label: "Instagram (sin @)", key: "instagram", placeholder: "joncoadventures" },
           { label: "Mensaje de WhatsApp por defecto", key: "whatsapp_mensaje", placeholder: "Hola Jon! Quiero consultar..." },
         ].map(({ label, key, placeholder }) => (

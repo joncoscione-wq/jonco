@@ -1,7 +1,7 @@
 "use client";
 import { smoothScrollTo } from "@/lib/scroll";
 import { motion } from "framer-motion";
-import { JON_CONTACT } from "@/lib/constants";
+import { JON_CONTACT, toWaNumber, toIgUser } from "@/lib/constants";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 
@@ -9,12 +9,12 @@ export const Footer = () => {
   const t = useTranslations("footer");
   const currentLocale = useLocale();
   const [footerConfig, setFooterConfig] = useState({
-    tagline: "",
-    instagram: "",
-    email: "",
-    phone: "",
-    location: "",
-    coordinates: ""
+    tagline: "Experiential Travel Curator",
+    instagram: JON_CONTACT.instagram,
+    email: JON_CONTACT.email,
+    phone: JON_CONTACT.phone,
+    location: JON_CONTACT.location,
+    coordinates: JON_CONTACT.coordinates
   });
 
   useEffect(() => {
@@ -34,9 +34,9 @@ export const Footer = () => {
         
         setFooterConfig({
           tagline: getConfig("footer_tagline") || "Experiential Travel Curator",
-          instagram: contactoData.instagram || JON_CONTACT.instagram,
+          instagram: toIgUser(contactoData.instagram) || JON_CONTACT.instagram,
           email: contactoData.email || JON_CONTACT.email,
-          phone: contactoData.telefono || JON_CONTACT.phone,
+          phone: toWaNumber(contactoData.telefono) || JON_CONTACT.phone,
           location: getConfig("footer_location") || JON_CONTACT.location,
           coordinates: getConfig("footer_coordinates") || JON_CONTACT.coordinates
         });
