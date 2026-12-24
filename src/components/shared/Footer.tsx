@@ -220,12 +220,12 @@ export const Footer = () => {
           <p className="text-[10px] text-white/30">
             {t("developed_by")}{" "}
             <a
-              href="https://petralabs.xyz"
+              href="https://ivavala.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white/50 hover:text-white/80 transition-colors underline"
             >
-              Petralabs
+              ivavala.com
             </a>
           </p>
         </div>
